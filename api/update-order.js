@@ -22,6 +22,10 @@ module.exports = async (req, res) => {
     if (hasItemChange) {
       return fail(res, 'Salt POS does not support changing items or quantities on an existing order — only its status can be changed. Please transfer to Brampton staff for an item change, or cancel and re-place only if the caller clearly agrees.', { order_id: orderId, item_change_not_supported: true });
     }
+    if (args.cancel === true || String(args.cancel).toLowerCase() === 'true') {
+      const r = await salt(`/orders/${encodeURIComponent(orderId)}/cancel`, { method: 'POST' });
+      return ok(res, { success: true, order_id: (r.order || {}).id, status: (r.order || {}).status, message: 'Order cancelled.' });
+    }
     if (args.status) {
       const status = String(args.status).toUpperCase();
       if (!STATUSES.includes(status)) return fail(res, `Unknown status: ${status}.`);
