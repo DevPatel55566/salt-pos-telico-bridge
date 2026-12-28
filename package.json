@@ -1,0 +1,1 @@
+{"description":"Bridge between Telico Custom Function Tools (Monika / Desi Bar & Grill Brampton) and the Salt POS Partner API. Telico calls this bridge; the bridge calls Salt. The Salt API key never goes in Telico — it lives only as SALT_API_KEY in Vercel env vars.","engines":{"node":">=18"},"name":"salt-pos-telico-bridge","private":true,"version":"1.0.0"}

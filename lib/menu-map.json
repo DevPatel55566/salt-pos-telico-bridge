@@ -1,0 +1,202 @@
+{
+  "_comment": "Monika prompt menu (20 items) mapped to Salt POS menuItemIds. Fill saltMenuItemId + spice modifier optionIds from GET /stores/{storeId}/menu and GET /stores/{storeId}/menu/items/{id} once the Salt API key + store ID are connected. Until then every id is null and place-order returns a clear 'menu not mapped yet' error instead of sending a bad order to Salt.",
+  "items": [
+    {
+      "canonical": "Chicken Tikka Masala",
+      "hindi": "चिकन टिक्का मसाला",
+      "needsSpice": true,
+      "price": 22.99,
+      "saltMenuItemId": 13986,
+      "spiceModifierOptions": {
+        "Medium": 15553,
+        "Mild": 15552,
+        "Spicy": 15554
+      },
+      "spiceModifierGroupId": 1793
+    },
+    {
+      "aliases": [
+        "Butter Chicken"
+      ],
+      "canonical": "Dilli Wala Butter Chicken",
+      "hindi": "दिल्ली वाला बटर चिकन",
+      "needsSpice": true,
+      "price": 21.99,
+      "saltMenuItemId": 13987,
+      "spiceModifierOptions": {
+        "Medium": 15553,
+        "Mild": 15552,
+        "Spicy": 15554
+      },
+      "spiceModifierGroupId": 1793
+    },
+    {
+      "canonical": "Malai Kofta",
+      "hindi": "मलाई कोफ्ता",
+      "needsSpice": true,
+      "price": 19.99,
+      "saltMenuItemId": 13988,
+      "spiceModifierOptions": {
+        "Medium": 15553,
+        "Mild": 15552,
+        "Spicy": 15554
+      },
+      "spiceModifierGroupId": 1793
+    },
+    {
+      "aliases": [
+        "Chicken Biryani"
+      ],
+      "canonical": "Hyderabadi Chicken Biryani",
+      "hindi": "हैदराबादी चिकन बिरयानी",
+      "needsSpice": false,
+      "price": 18.99,
+      "saltMenuItemId": 13989
+    },
+    {
+      "canonical": "Tandoori Chicken",
+      "hindi": "तंदूरी चिकन",
+      "needsSpice": false,
+      "price": 17.99,
+      "saltMenuItemId": 13990
+    },
+    {
+      "canonical": "Veg Biryani",
+      "hindi": "वेज बिरयानी",
+      "needsSpice": false,
+      "price": 17.99,
+      "saltMenuItemId": 13991
+    },
+    {
+      "canonical": "Bhatti Wings",
+      "hindi": "भट्टी विंग्स",
+      "needsSpice": false,
+      "price": 17.99,
+      "saltMenuItemId": 13992
+    },
+    {
+      "aliases": [
+        "Kadai Paneer",
+        "Karahi Paneer"
+      ],
+      "canonical": "Kadhai Paneer",
+      "hindi": "कड़ाही पनीर",
+      "needsSpice": true,
+      "price": 17.99,
+      "saltMenuItemId": 13993,
+      "spiceModifierOptions": {
+        "Medium": 15553,
+        "Mild": 15552,
+        "Spicy": 15554
+      },
+      "spiceModifierGroupId": 1793
+    },
+    {
+      "canonical": "Paneer Butter Masala",
+      "hindi": "पनीर बटर मसाला",
+      "needsSpice": true,
+      "price": 17.99,
+      "saltMenuItemId": 13994,
+      "spiceModifierOptions": {
+        "Medium": 15553,
+        "Mild": 15552,
+        "Spicy": 15554
+      },
+      "spiceModifierGroupId": 1793
+    },
+    {
+      "canonical": "Lehsuni Dal Tadka",
+      "hindi": "लहसुनी दाल तड़का",
+      "needsSpice": true,
+      "price": 17.99,
+      "saltMenuItemId": 13995,
+      "spiceModifierOptions": {
+        "Medium": 15553,
+        "Mild": 15552,
+        "Spicy": 15554
+      },
+      "spiceModifierGroupId": 1793
+    },
+    {
+      "canonical": "Tandoori Momos Vegetarian",
+      "hindi": "तंदूरी वेजिटेरियन मोमोज",
+      "needsSpice": false,
+      "price": 17.49,
+      "saltMenuItemId": 13996
+    },
+    {
+      "canonical": "Steam Momos Vegetarian",
+      "hindi": "स्टीम वेजिटेरियन मोमोज",
+      "needsSpice": false,
+      "price": 16.49,
+      "saltMenuItemId": 13997
+    },
+    {
+      "aliases": [
+        "Garlic Nan",
+        "Garlic Knob"
+      ],
+      "canonical": "Garlic Naan",
+      "hindi": "गार्लिक नान",
+      "needsSpice": false,
+      "price": 5.99,
+      "saltMenuItemId": 13998
+    },
+    {
+      "canonical": "Butter Naan",
+      "hindi": "बटर नान",
+      "needsSpice": false,
+      "price": 5.49,
+      "saltMenuItemId": 13999
+    },
+    {
+      "canonical": "Plain Naan",
+      "hindi": "प्लेन नान",
+      "needsSpice": false,
+      "price": 4.99,
+      "saltMenuItemId": 14000
+    },
+    {
+      "canonical": "Tandoori Roti",
+      "hindi": "तंदूरी रोटी",
+      "needsSpice": false,
+      "price": 3.49,
+      "saltMenuItemId": 14001
+    },
+    {
+      "canonical": "Rasmalai",
+      "hindi": "रसमलाई",
+      "needsSpice": false,
+      "price": 9.99,
+      "saltMenuItemId": 14002
+    },
+    {
+      "canonical": "Gulab Jamun",
+      "hindi": "गुलाब जामुन",
+      "needsSpice": false,
+      "price": 8.99,
+      "saltMenuItemId": 14003
+    },
+    {
+      "aliases": [
+        "Mango Lassi"
+      ],
+      "canonical": "Tutti Frooty Mango Lassi",
+      "hindi": "टूटी फ्रूटी मैंगो लस्सी",
+      "needsSpice": false,
+      "price": 6.99,
+      "saltMenuItemId": 14004
+    },
+    {
+      "aliases": [
+        "Masala Tea"
+      ],
+      "canonical": "Masala Chai",
+      "hindi": "मसाला चाय",
+      "needsSpice": false,
+      "price": 5.99,
+      "saltMenuItemId": 14005
+    }
+  ],
+  "storeId": 55
+}
