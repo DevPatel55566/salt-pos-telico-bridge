@@ -82,7 +82,7 @@ module.exports = async (req, res) => {
       : `telico-postcall-${Date.now()}-${String(parsed.customerPhone || 'dinein').replace(/\D/g, '').slice(-6)}`;
     const payload = {
       externalId, source: 'telico-post-call', orderType: parsed.orderType,
-      customer: { name: parsed.customerName || 'Phone Order', phone: parsed.customerPhone },
+      customer: { name: parsed.customerName || parsed.customerPhone || 'Phone Order', phone: parsed.customerPhone },
       ...(notesParts.length ? { notes: notesParts.join('. ') } : {}),
       items: saltItemsList,
     };
