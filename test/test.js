@@ -50,5 +50,9 @@ const p3 = parsePostCall({ 'Call Successful': false, 'Requested Dish / Item': '1
 assert.strictEqual(p3.callSuccessful, false, 'unsuccessful call must be flagged');
 const p4 = parsePostCall({ summary: 'Caller asked for opening hours only.' });
 assert.strictEqual(p4.items.length, 0, 'non-order call must parse zero items');
+const p5 = parsePostCall({ summary: 'The customer ordered 1 Garlic Naan for pickup. Phone number is 437-830-5930.' });
+assert.strictEqual(p5.customerPhone, '+14378305930', 'phone must be read from summary text when no phone field exists');
+assert.strictEqual(p5.items.length, 1, 'summary-only order must parse one dish');
+assert.strictEqual(p5.items[0].name, 'Garlic Naan', 'summary-only dish must be Garlic Naan');
 console.log('postcall parser: structured fields, summary text, aliases, spice, unsuccessful + non-order calls — OK');
 console.log('ALL OFFLINE CHECKS PASSED');
