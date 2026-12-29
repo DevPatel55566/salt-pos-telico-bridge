@@ -67,5 +67,33 @@ assert.strictEqual(p6.customerPhone, '+14378305930', 'from_number must beat a wr
 assert.strictEqual(p6.items.length, 1, 'transferred-call order must still parse one dish');
 assert.strictEqual(p6.items[0].name, 'Chicken Tikka Masala', 'transferred-call dish must be Chicken Tikka Masala');
 assert.strictEqual(p6.items[0].spice, 'Mild', 'transferred-call spice must be Mild');
+// Dec 29, 2026 live call: the webhook payload's generic "id" was the
+// assistant id 326, not the call id — it must not become the externalId,
+// or every call would share one id and Salt would drop later orders.
+const p7 = parsePostCall({
+  'Requested Dish / Item': '1 Garlic Naan', 'Pickup or Delivery': 'Pickup',
+  'Customer Phone': '+14378305930', id: 326, assistant_id: 326,
+  call: { call_id: 'call_abc123', from_number: '+14378305930', to_number: '+16474770201' },
+});
+assert.strictEqual(p7.callId, 'call_abc123', 'real call_id must win over generic id fields');
+const p8 = parsePostCall({
+  'Requested Dish / Item': '1 Garlic Naan', 'Pickup or Delivery': 'Pickup',
+  'Customer Phone': '+14378305930', id: 326,
+});
+assert.strictEqual(p8.callId, null, 'a bare numeric id must not be treated as a call id');
+// The assistant's own name must not become the customer name.
+const p9 = parsePostCall({
+  'Requested Dish / Item': '1 Garlic Naan', 'Pickup or Delivery': 'Pickup',
+  'Customer Phone': '+14378305930', name: 'Monika - Desi Bar & Grill',
+});
+assert.strictEqual(p9.customerName, null, 'generic name field must not be read as the customer name');
+// Telico may send field names in camelCase (callerName) — those must match too.
+const p10 = parsePostCall({
+  'Requested Dish / Item': '1 Garlic Naan', 'Pickup or Delivery': 'Pickup',
+  customerPhone: '+14378305930', callerName: 'Leo Patel',
+  assistant: { name: 'Monika - Desi Bar & Grill' },
+});
+assert.strictEqual(p10.customerName, 'Leo Patel', 'camelCase callerName must be read as the customer name');
+assert.strictEqual(p10.customerPhone, '+14378305930', 'camelCase customerPhone must be read');
 console.log('postcall parser: structured fields, summary text, aliases, spice, unsuccessful + non-order calls — OK');
 console.log('ALL OFFLINE CHECKS PASSED');
