@@ -61,6 +61,13 @@ module.exports = async (req, res) => {
     if (problems.length) {
       return ok(res, { success: true, mode: MODE, placed: false, reason: `Cannot map items: ${problems.join('; ')}`, problems });
     }
+    // All-or-nothing: if any dish from the call could not be matched to
+    // the Salt menu, place NOTHING. A partial order (e.g. only the naan
+    // from "2 Paneer Tikka + 1 Butter Naan") would leave the customer
+    // waiting for food the kitchen never saw.
+    if (parsed.unmatched.length) {
+      return ok(res, { success: true, mode: MODE, placed: false, reason: `These dishes are not on the Salt menu: ${parsed.unmatched.join('; ')}. Add them to Salt first, or the order cannot be placed.`, unmatched: parsed.unmatched, parsed_items: parsed.items });
+    }
     if (!saltItemsList.length) {
       return ok(res, { success: true, mode: MODE, placed: false, reason: 'No mappable items.' });
     }
