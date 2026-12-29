@@ -54,5 +54,18 @@ const p5 = parsePostCall({ summary: 'The customer ordered 1 Garlic Naan for pick
 assert.strictEqual(p5.customerPhone, '+14378305930', 'phone must be read from summary text when no phone field exists');
 assert.strictEqual(p5.items.length, 1, 'summary-only order must parse one dish');
 assert.strictEqual(p5.items[0].name, 'Garlic Naan', 'summary-only dish must be Garlic Naan');
+// Dec 29, 2026 test call: the extracted "Customer Phone" field held
+// Monika's own number (+16474770201), not the caller's. from_number wins.
+const p6 = parsePostCall({
+  call_id: 'call_ed01f1415d95e8f2dd95f8bd703', 'Call Successful': true,
+  'Customer Phone': '+16474770201',
+  'Requested Dish / Item': 'One Chicken Tikka Masala, Mild',
+  'Pickup or Delivery': 'Pickup',
+  call: { from_number: '+4378305930', to_number: '+16474770201' },
+});
+assert.strictEqual(p6.customerPhone, '+14378305930', 'from_number must beat a wrong extracted Customer Phone');
+assert.strictEqual(p6.items.length, 1, 'transferred-call order must still parse one dish');
+assert.strictEqual(p6.items[0].name, 'Chicken Tikka Masala', 'transferred-call dish must be Chicken Tikka Masala');
+assert.strictEqual(p6.items[0].spice, 'Mild', 'transferred-call spice must be Mild');
 console.log('postcall parser: structured fields, summary text, aliases, spice, unsuccessful + non-order calls — OK');
 console.log('ALL OFFLINE CHECKS PASSED');
