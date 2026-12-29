@@ -22,6 +22,36 @@ omits them, so Salt prices win.
 Telico GET tools carry no body and only fixed query params, so the lookup
 tools are POSTs to this bridge — that is deliberate, not a mistake.
 
+## Post-call middleman (no Power User needed)
+
+Telico's Custom Function Tools need the Power User role, but Telico also
+has a built-in **"Send post-call data to your own webhook"** switch: after
+every call it POSTs the call's data to a URL we choose. This endpoint is
+that middleman:
+
+| Step | What happens |
+|---|---|
+| Caller dials +1 647-601-0200, Monika takes the order by voice | No tools needed — she already collects name, phone, dishes, spice, pickup/delivery, and Telico saves them as post-call fields + summary |
+| Caller hangs up | Telico POSTs the post-call data to `POST /api/telico-post-call` |
+| Middleman parses the order | `lib/postcall.js` reads the structured fields (Customer Name/Phone, Requested Dish / Item, Pickup or Delivery) or the free-text summary, matches dishes against the 20-item menu (aliases included: "Butter Chicken", "Mango Lassi"), spice Mild/Medium/Spicy ("regular"/"normal" = Medium) |
+| Salt order placed | `POST /orders`, idempotent via `externalId` + `Idempotency-Key` from the Telico call_id, so a retried webhook cannot double-order |
+
+**Safety — log-only by default.** `POST_CALL_MODE` env var: unset (or `log`)
+means parse + log what WOULD be ordered, place nothing. Set
+`POST_CALL_MODE=live` in Vercel only after the parsed orders in the
+function logs have been checked against real calls. The endpoint always
+answers HTTP 200. Calls with no items, no phone (non-dine-in), or marked
+unsuccessful place nothing. Spice missing on a curry defaults to Medium
+and is noted on the order.
+
+**Wiring it up (in Telico):** on LLM 302, turn on "Send post-call data to
+your own webhook" and set the URL to
+`https://salt-pos-telico-bridge.vercel.app/api/telico-post-call`.
+Telico's exact webhook payload shape is undocumented, so the parser is
+defensive — it searches top-level and nested (`data` / `call` /
+`post_call_data` / `fields`) objects and matches field names
+case-insensitively.
+
 ## Verified Salt limitations (from the docs, Dec 24, 2026)
 
 1. **No item changes on an existing order.** `PATCH /orders/{id}` changes

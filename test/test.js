@@ -22,4 +22,33 @@ assert.strictEqual(telicoArgs(full).customer_name, 'Dev Test', 'tool.arguments m
 assert.strictEqual(telicoArgs({ arguments: { a: 1 } }).a, 1, 'arguments must be read');
 assert.strictEqual(telicoArgs({ customer_name: 'x' }).customer_name, 'x', 'top-level args must be read');
 console.log('telicoArgs: versioned tool.arguments, arguments, and top-level shapes — OK');
+// Post-call middleman parser — must handle Telico's structured fields and
+// free-text dish lists, because the exact webhook shape is undocumented.
+const { parsePostCall } = require('../lib/postcall');
+const structured = {
+  call_id: 'call_abc123', 'Call Successful': true,
+  'Customer Name': 'Dev Test', 'Customer Phone': '+14378305930',
+  'Requested Dish / Item': '2 Chicken Tikka Masala Medium, 1 Garlic Naan',
+  'Special Requests / Notes': 'No onions', 'Pickup or Delivery': 'Pickup',
+};
+const p1 = parsePostCall(structured);
+assert.strictEqual(p1.customerPhone, '+14378305930', 'phone must be read from structured fields');
+assert.strictEqual(p1.orderType, 'takeaway', 'Pickup must map to takeaway');
+assert.strictEqual(p1.items.length, 2, 'two dishes must parse');
+assert.strictEqual(p1.items[0].name, 'Chicken Tikka Masala', 'first dish must be Chicken Tikka Masala');
+assert.strictEqual(p1.items[0].quantity, 2, 'first dish quantity must be 2');
+assert.strictEqual(p1.items[0].spice, 'Medium', 'first dish spice must be Medium');
+assert.strictEqual(p1.items[1].name, 'Garlic Naan', 'second dish must be Garlic Naan');
+assert.strictEqual(p1.unmatched.length, 0, 'nothing unmatched');
+const p2 = parsePostCall({ summary: 'Caller ordered Butter Chicken spicy and one Mango Lassi for delivery, phone 4378305930' });
+assert.strictEqual(p2.items.length, 2, 'summary text must parse two dishes');
+assert.strictEqual(p2.items[0].name, 'Dilli Wala Butter Chicken', 'Butter Chicken alias must resolve');
+assert.strictEqual(p2.items[0].spice, 'Spicy', 'spicy must parse');
+assert.strictEqual(p2.items[1].name, 'Tutti Frooty Mango Lassi', 'Mango Lassi alias must resolve');
+assert.strictEqual(p2.orderType, 'delivery', 'delivery must parse from summary');
+const p3 = parsePostCall({ 'Call Successful': false, 'Requested Dish / Item': '1 Garlic Naan' });
+assert.strictEqual(p3.callSuccessful, false, 'unsuccessful call must be flagged');
+const p4 = parsePostCall({ summary: 'Caller asked for opening hours only.' });
+assert.strictEqual(p4.items.length, 0, 'non-order call must parse zero items');
+console.log('postcall parser: structured fields, summary text, aliases, spice, unsuccessful + non-order calls — OK');
 console.log('ALL OFFLINE CHECKS PASSED');
