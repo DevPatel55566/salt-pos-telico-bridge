@@ -147,4 +147,42 @@ assert.strictEqual(p14.items[0].name, 'Tutti Frooty Mango Lassi', 'Lassi must re
 assert.strictEqual(p14.items[1].name, 'Masala Chai', 'Chai must resolve to Masala Chai');
 assert.strictEqual(p14.items[2].name, 'Chicken Keema Kulcha', 'Kulcha must resolve to Chicken Keema Kulcha');
 console.log('mirror guards: off-menu dish unmatched, bare biryani ambiguous, aliases resolve — OK');
+// Dec 30, 2026 12:01 PM Sam call (call_6d2cbc9db95b830e963f24d4f2d): the
+// caller ordered in Hindi ("लहसुनी दाल तड़का") and the order never
+// reached Salt. Two parser gaps caused it: (1) Hindi (Devanagari) dish
+// names never matched the English menu, because normName strips
+// non-Latin characters; (2) a stray order-meta word ("pickup") in the
+// dish field landed in `unmatched` and the all-or-nothing rule refused
+// the whole order even though the dish itself matched.
+const hindiCount = map.items.filter(i => i.hindi).length;
+assert.strictEqual(hindiCount, 16, 'exactly the 16 popular items must carry a Hindi name');
+const p19 = parsePostCall({ 'Requested Dish / Item': '1 लहसुनी दाल तड़का mild', 'Pickup or Delivery': 'Pickup', 'Customer Phone': '+14162737272' });
+assert.strictEqual(p19.items.length, 1, 'Hindi dish must parse one item');
+assert.strictEqual(p19.items[0].name, 'Lehsuni Dal Tadka', 'Hindi dish must resolve to Lehsuni Dal Tadka');
+assert.strictEqual(p19.items[0].spice, 'Mild', 'Hindi dish spice must be Mild');
+assert.strictEqual(p19.unmatched.length, 0, 'Hindi dish must have nothing unmatched');
+const p20 = parsePostCall({ 'Requested Dish / Item': '1 Lasooni Dal Tadka mild, pickup', 'Pickup or Delivery': 'Pickup', 'Customer Phone': '+14162737272' });
+assert.strictEqual(p20.items.length, 1, 'dish plus pickup word must parse one item');
+assert.strictEqual(p20.items[0].name, 'Lehsuni Dal Tadka', 'dish plus pickup word must resolve');
+assert.strictEqual(p20.unmatched.length, 0, 'pickup word must be skipped, not unmatched');
+const p21 = parsePostCall({
+  call_id: 'call_6d2cbc9db95b830e963f24d4f2d', 'Call Successful': true,
+  'Customer Name': 'Sam', 'Requested Dish / Item': 'लहसुनी दाल तड़का',
+  'Pickup or Delivery': 'Pickup',
+  'Call Summary': 'Sam placed a pickup order for one mild लहसुनी दाल तड़का. The order was confirmed for a total of $14.99.',
+  call: { from_number: '+14162737272', to_number: '+16474770201' },
+});
+assert.strictEqual(p21.items.length, 1, 'Sam call payload must parse one item');
+assert.strictEqual(p21.items[0].name, 'Lehsuni Dal Tadka', 'Sam call dish must resolve');
+assert.strictEqual(p21.customerPhone, '+14162737272', 'Sam call phone must parse');
+assert.strictEqual(p21.unmatched.length, 0, 'Sam call must have nothing unmatched');
+const p22 = parsePostCall({ 'Requested Dish / Item': '1 दिल्ली वाला बटर चिकन medium', 'Pickup or Delivery': 'Pickup', 'Customer Phone': '+14378305930' });
+assert.strictEqual(p22.items.length, 1, 'Hindi butter chicken must parse');
+assert.strictEqual(p22.items[0].name, 'Dilli Wala Butter Chicken', 'Hindi butter chicken must resolve');
+assert.strictEqual(p22.items[0].spice, 'Medium', 'Hindi butter chicken spice must be Medium');
+const p23 = parsePostCall({ 'Requested Dish / Item': '1 Chicken Tikka Masala, pickup', 'Pickup or Delivery': 'Pickup', 'Customer Phone': '+14378305930' });
+assert.strictEqual(p23.items.length, 0, 'off-menu dish plus pickup must parse zero items');
+assert.strictEqual(p23.unmatched.length, 1, 'off-menu dish must still land in unmatched (pickup skipped, dish not masked)');
+assert.strictEqual(p23.unmatched[0], '1 Chicken Tikka Masala', 'unmatched must be the off-menu dish only');
+console.log('Hindi orders + pickup-word guard: Hindi dish names resolve, order-meta words skipped, off-menu dishes still refused — OK');
 console.log('ALL OFFLINE CHECKS PASSED');

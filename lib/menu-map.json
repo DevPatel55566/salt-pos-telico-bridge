@@ -1,707 +1,723 @@
 {
-  "_comment": "DBG Brampton live menu mirrored in Salt POS (store 55), rebuilt Dec 29, 2026 from GET /stores/55/menu. 87 available items: 85 live dishes + 2 drinks. The 15 old items not on the live menu are unavailable in Salt and deliberately absent here, so the parser never matches them. Spice (Mild/Medium/Spicy, group 1793) applies to the 19 main-course items.",
-  "storeId": 55,
-  "items": [
-    {
-      "canonical": "Adraki Tawa Meat",
-      "price": 24.99,
-      "saltMenuItemId": 14217,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Ajwaini Fish Tikka with Lemon Butter Sauce",
-      "price": 18.99,
-      "saltMenuItemId": 14199,
-      "needsSpice": false,
-      "aliases": [
-        "Fish Tikka"
-      ]
-    },
-    {
-      "canonical": "Aloo Gobi",
-      "price": 16.99,
-      "saltMenuItemId": 14208,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Assorted Bread Basket",
-      "price": 23.49,
-      "saltMenuItemId": 14226,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Assorted Non-Vegetarian Platter",
-      "price": 39.99,
-      "saltMenuItemId": 14200,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Assorted Vegetarian Platter",
-      "price": 32.99,
-      "saltMenuItemId": 14193,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Bharwan Gol Gappe (Stuffed Pani Puri)",
-      "price": 12.99,
-      "saltMenuItemId": 14173,
-      "needsSpice": false,
-      "aliases": [
-        "Stuffed Pani Puri"
-      ]
-    },
-    {
-      "canonical": "Bharwan Pepper",
-      "price": 16.99,
-      "saltMenuItemId": 14185,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Bhindi Masala",
-      "price": 16.99,
-      "saltMenuItemId": 14210,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Butter Naan",
-      "price": 5.49,
-      "saltMenuItemId": 13999,
-      "needsSpice": false,
-      "aliases": [
-        "Butter Nan"
-      ]
-    },
-    {
-      "canonical": "Butter Roti",
-      "price": 3.99,
-      "saltMenuItemId": 14220,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Chana Masala",
-      "price": 16.99,
-      "saltMenuItemId": 14209,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Charcoal-Smoked Dal Makhani",
-      "price": 16.99,
-      "saltMenuItemId": 14206,
-      "needsSpice": true,
-      "aliases": [
-        "Dal Makhani",
-        "Dal Makhni"
-      ],
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Chicken Bhartha",
-      "price": 19.99,
-      "saltMenuItemId": 14212,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Chicken Biryani - BONELESS",
-      "price": 21.99,
-      "saltMenuItemId": 14228,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Chicken Biryani- BONE IN",
-      "price": 19.99,
-      "saltMenuItemId": 14231,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Chicken Changezi",
-      "price": 19.99,
-      "saltMenuItemId": 14214,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Chicken Keema Kulcha",
-      "price": 9.99,
-      "saltMenuItemId": 14225,
-      "needsSpice": false,
-      "aliases": [
-        "Kulcha"
-      ]
-    },
-    {
-      "canonical": "Chicken Momos",
-      "price": 15.99,
-      "saltMenuItemId": 14177,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Chicken Roomali Seekh Kebab",
-      "price": 21.99,
-      "saltMenuItemId": 14198,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Chilli Chicken",
-      "price": 16.99,
-      "saltMenuItemId": 14181,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Chilli Gobhi",
-      "price": 14.99,
-      "saltMenuItemId": 14178,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Chilli Paneer",
-      "price": 16.99,
-      "saltMenuItemId": 14182,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Chulbule Dilliwale Gol Gappe (Pani Puri)",
-      "price": 11.99,
-      "saltMenuItemId": 14172,
-      "needsSpice": false,
-      "aliases": [
-        "Pani Puri"
-      ]
-    },
-    {
-      "canonical": "Chur Chur Malai Chaap",
-      "price": 16.99,
-      "saltMenuItemId": 14187,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Classic Spring Roll",
-      "price": 14.99,
-      "saltMenuItemId": 14169,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Creamy Chilli Chicken",
-      "price": 17.99,
-      "saltMenuItemId": 14180,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Creamy Chilli Garlic Fries",
-      "price": 9.99,
-      "saltMenuItemId": 14170,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Crunchy Amritsari Fish",
-      "price": 18.99,
-      "saltMenuItemId": 14201,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Dahi Bhalla Papdi Chaat",
-      "price": 12.99,
-      "saltMenuItemId": 14175,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Dahi Ke Kebab",
-      "price": 14.99,
-      "saltMenuItemId": 14191,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Death by Chocolate Cake",
-      "price": 9.99,
-      "saltMenuItemId": 14242,
-      "needsSpice": false,
-      "aliases": [
-        "Chocolate Cake"
-      ]
-    },
-    {
-      "canonical": "Desi Ghee Aloo Tikki",
-      "price": 9.99,
-      "saltMenuItemId": 14174,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Desi Ghee Bhuna Meat",
-      "price": 24.99,
-      "saltMenuItemId": 14216,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Desi Green Salad",
-      "price": 7.99,
-      "saltMenuItemId": 14238,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Dilli Wala Butter Chicken",
-      "price": 19.99,
-      "saltMenuItemId": 13987,
-      "needsSpice": true,
-      "aliases": [
-        "Butter Chicken"
-      ],
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Fried Rice",
-      "price": 13.99,
-      "saltMenuItemId": 14183,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Garlic Naan",
-      "price": 4.99,
-      "saltMenuItemId": 13998,
-      "needsSpice": false,
-      "aliases": [
-        "Garlic Nan"
-      ]
-    },
-    {
-      "canonical": "Garlic Rumali Naan",
-      "price": 5.49,
-      "saltMenuItemId": 14221,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Goat Biryani",
-      "price": 21.99,
-      "saltMenuItemId": 14232,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Handcrafted Noodle Spring Rolls",
-      "price": 15.99,
-      "saltMenuItemId": 14168,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Honey Chilli Potatoes",
-      "price": 9.99,
-      "saltMenuItemId": 14171,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Jalapeño Malai Paneer Tikka",
-      "price": 16.99,
-      "saltMenuItemId": 14188,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Jeera Rice",
-      "price": 9.99,
-      "saltMenuItemId": 14229,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Laccha Parantha",
-      "price": 5.49,
-      "saltMenuItemId": 14224,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Lehsuni Dal Tadka",
-      "price": 14.99,
-      "saltMenuItemId": 13995,
-      "needsSpice": true,
-      "aliases": [
-        "Dal Tadka"
-      ],
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Masala Chai",
-      "price": 5.99,
-      "saltMenuItemId": 14005,
-      "needsSpice": false,
-      "aliases": [
-        "Masala Tea",
-        "Chai"
-      ]
-    },
-    {
-      "canonical": "Masala Jeera Rice",
-      "price": 11.99,
-      "saltMenuItemId": 14230,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Masala Papad",
-      "price": 7.99,
-      "saltMenuItemId": 14167,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Mint Chutney Bowl",
-      "price": 0.99,
-      "saltMenuItemId": 14235,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Moong Dal Halwa – Grandma's Recipe",
-      "price": 8.99,
-      "saltMenuItemId": 14239,
-      "needsSpice": false,
-      "aliases": [
-        "Moong Dal Halwa"
-      ]
-    },
-    {
-      "canonical": "Motichoor Rabri Parfait",
-      "price": 10.99,
-      "saltMenuItemId": 14241,
-      "needsSpice": false,
-      "aliases": [
-        "Motichoor Parfait",
-        "Rabri Parfait"
-      ]
-    },
-    {
-      "canonical": "Mutton Rogan Josh",
-      "price": 24.99,
-      "saltMenuItemId": 14215,
-      "needsSpice": true,
-      "aliases": [
-        "Rogan Josh"
-      ],
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Mutton Seekh Kebab",
-      "price": 22.99,
-      "saltMenuItemId": 14194,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Nali Gosht",
-      "price": 22.99,
-      "saltMenuItemId": 14218,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Onion Lemon Salad",
-      "price": 4.49,
-      "saltMenuItemId": 14237,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Original Tandoori Chicken",
-      "price": 18.99,
-      "saltMenuItemId": 14195,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Paneer Butter Masala",
-      "price": 16.99,
-      "saltMenuItemId": 13994,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Paneer Methi Malai",
-      "price": 16.99,
-      "saltMenuItemId": 14203,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Paneer Tikka Masala",
-      "price": 17.99,
-      "saltMenuItemId": 14204,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Pataka Peanuts",
-      "price": 7.99,
-      "saltMenuItemId": 14166,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Peshawari Paneer Tikka",
-      "price": 16.99,
-      "saltMenuItemId": 14189,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Philadelphia Cheese Kebab",
-      "price": 16.99,
-      "saltMenuItemId": 14192,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Pista Rasmalai",
-      "price": 9.99,
-      "saltMenuItemId": 14240,
-      "needsSpice": false,
-      "aliases": [
-        "Rasmalai"
-      ]
-    },
-    {
-      "canonical": "Plain Naan",
-      "price": 4.99,
-      "saltMenuItemId": 14000,
-      "needsSpice": false,
-      "aliases": [
-        "Plain Nan"
-      ]
-    },
-    {
-      "canonical": "Plain Papad",
-      "price": 7.99,
-      "saltMenuItemId": 14234,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Plain Steamed Rice",
-      "price": 7.99,
-      "saltMenuItemId": 14227,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Raita",
-      "price": 5.49,
-      "saltMenuItemId": 14236,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Rara Chicken",
-      "price": 19.99,
-      "saltMenuItemId": 14211,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Roomali Roti",
-      "price": 3.99,
-      "saltMenuItemId": 14222,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Roti",
-      "price": 3.49,
-      "saltMenuItemId": 14219,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Rumali Naan",
-      "price": 4.99,
-      "saltMenuItemId": 14223,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Shaadi Wali Hakka Chowmein",
-      "price": 18.99,
-      "saltMenuItemId": 14179,
-      "needsSpice": false,
-      "aliases": [
-        "Hakka Noodles",
-        "Hakka Chowmein"
-      ]
-    },
-    {
-      "canonical": "Shahi Tukda",
-      "price": 9.99,
-      "saltMenuItemId": 14244,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Sham Savera Kofta",
-      "price": 17.99,
-      "saltMenuItemId": 14207,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Slow-Cooked Chicken Curry",
-      "price": 19.99,
-      "saltMenuItemId": 14213,
-      "needsSpice": true,
-      "aliases": [
-        "Chicken Curry"
-      ],
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Slow-Roasted Oven Wings",
-      "price": 18.99,
-      "saltMenuItemId": 14197,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Tandoori Chicken Tikka",
-      "price": 18.99,
-      "saltMenuItemId": 14196,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Tandoori Pomfret",
-      "price": 25.49,
-      "saltMenuItemId": 14202,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Tandoori Stuffed Mushroom",
-      "price": 16.99,
-      "saltMenuItemId": 14186,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Tawa Malai Chaap",
-      "price": 16.99,
-      "saltMenuItemId": 14205,
-      "needsSpice": true,
-      "spiceModifierGroupId": 1793,
-      "spiceModifierOptions": {
-        "Mild": 15552,
-        "Medium": 15553,
-        "Spicy": 15554
-      }
-    },
-    {
-      "canonical": "Toofani Chaap",
-      "price": 16.99,
-      "saltMenuItemId": 14190,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Tutti Frooty Mango Lassi",
-      "price": 6.99,
-      "saltMenuItemId": 14004,
-      "needsSpice": false,
-      "aliases": [
-        "Mango Lassi",
-        "Lassi"
-      ]
-    },
-    {
-      "canonical": "Veg Manchurian",
-      "price": 14.99,
-      "saltMenuItemId": 14184,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Vegetable Biryani",
-      "price": 18.99,
-      "saltMenuItemId": 14233,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Vegetable Momos",
-      "price": 14.99,
-      "saltMenuItemId": 14176,
-      "needsSpice": false
-    },
-    {
-      "canonical": "Walnut Brownie with Ice Cream",
-      "price": 13.99,
-      "saltMenuItemId": 14243,
-      "needsSpice": false,
-      "aliases": [
-        "Walnut Brownie"
-      ]
-    }
-  ]
+ "_comment": "DBG Brampton live menu mirrored in Salt POS (store 55), rebuilt Dec 29, 2026 from GET /stores/55/menu. 87 available items: 85 live dishes + 2 drinks. The 15 old items not on the live menu are unavailable in Salt and deliberately absent here, so the parser never matches them. Spice (Mild/Medium/Spicy, group 1793) applies to the 19 main-course items.",
+ "storeId": 55,
+ "items": [
+  {
+   "canonical": "Adraki Tawa Meat",
+   "price": 24.99,
+   "saltMenuItemId": 14217,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Ajwaini Fish Tikka with Lemon Butter Sauce",
+   "price": 18.99,
+   "saltMenuItemId": 14199,
+   "needsSpice": false,
+   "aliases": [
+    "Fish Tikka"
+   ]
+  },
+  {
+   "canonical": "Aloo Gobi",
+   "price": 16.99,
+   "saltMenuItemId": 14208,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Assorted Bread Basket",
+   "price": 23.49,
+   "saltMenuItemId": 14226,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Assorted Non-Vegetarian Platter",
+   "price": 39.99,
+   "saltMenuItemId": 14200,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Assorted Vegetarian Platter",
+   "price": 32.99,
+   "saltMenuItemId": 14193,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Bharwan Gol Gappe (Stuffed Pani Puri)",
+   "price": 12.99,
+   "saltMenuItemId": 14173,
+   "needsSpice": false,
+   "aliases": [
+    "Stuffed Pani Puri"
+   ]
+  },
+  {
+   "canonical": "Bharwan Pepper",
+   "price": 16.99,
+   "saltMenuItemId": 14185,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Bhindi Masala",
+   "price": 16.99,
+   "saltMenuItemId": 14210,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Butter Naan",
+   "price": 5.49,
+   "saltMenuItemId": 13999,
+   "needsSpice": false,
+   "aliases": [
+    "Butter Nan"
+   ],
+   "hindi": "बटर नान"
+  },
+  {
+   "canonical": "Butter Roti",
+   "price": 3.99,
+   "saltMenuItemId": 14220,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Chana Masala",
+   "price": 16.99,
+   "saltMenuItemId": 14209,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Charcoal-Smoked Dal Makhani",
+   "price": 16.99,
+   "saltMenuItemId": 14206,
+   "needsSpice": true,
+   "aliases": [
+    "Dal Makhani",
+    "Dal Makhni"
+   ],
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   },
+   "hindi": "चारकोल-स्मोक्ड दाल मखनी"
+  },
+  {
+   "canonical": "Chicken Bhartha",
+   "price": 19.99,
+   "saltMenuItemId": 14212,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Chicken Biryani - BONELESS",
+   "price": 21.99,
+   "saltMenuItemId": 14228,
+   "needsSpice": false,
+   "hindi": "चिकन बिरयानी बोनलेस"
+  },
+  {
+   "canonical": "Chicken Biryani- BONE IN",
+   "price": 19.99,
+   "saltMenuItemId": 14231,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Chicken Changezi",
+   "price": 19.99,
+   "saltMenuItemId": 14214,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Chicken Keema Kulcha",
+   "price": 9.99,
+   "saltMenuItemId": 14225,
+   "needsSpice": false,
+   "aliases": [
+    "Kulcha"
+   ]
+  },
+  {
+   "canonical": "Chicken Momos",
+   "price": 15.99,
+   "saltMenuItemId": 14177,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Chicken Roomali Seekh Kebab",
+   "price": 21.99,
+   "saltMenuItemId": 14198,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Chilli Chicken",
+   "price": 16.99,
+   "saltMenuItemId": 14181,
+   "needsSpice": false,
+   "hindi": "चिल्ली चिकन"
+  },
+  {
+   "canonical": "Chilli Gobhi",
+   "price": 14.99,
+   "saltMenuItemId": 14178,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Chilli Paneer",
+   "price": 16.99,
+   "saltMenuItemId": 14182,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Chulbule Dilliwale Gol Gappe (Pani Puri)",
+   "price": 11.99,
+   "saltMenuItemId": 14172,
+   "needsSpice": false,
+   "aliases": [
+    "Pani Puri"
+   ]
+  },
+  {
+   "canonical": "Chur Chur Malai Chaap",
+   "price": 16.99,
+   "saltMenuItemId": 14187,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Classic Spring Roll",
+   "price": 14.99,
+   "saltMenuItemId": 14169,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Creamy Chilli Chicken",
+   "price": 17.99,
+   "saltMenuItemId": 14180,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Creamy Chilli Garlic Fries",
+   "price": 9.99,
+   "saltMenuItemId": 14170,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Crunchy Amritsari Fish",
+   "price": 18.99,
+   "saltMenuItemId": 14201,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Dahi Bhalla Papdi Chaat",
+   "price": 12.99,
+   "saltMenuItemId": 14175,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Dahi Ke Kebab",
+   "price": 14.99,
+   "saltMenuItemId": 14191,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Death by Chocolate Cake",
+   "price": 9.99,
+   "saltMenuItemId": 14242,
+   "needsSpice": false,
+   "aliases": [
+    "Chocolate Cake"
+   ]
+  },
+  {
+   "canonical": "Desi Ghee Aloo Tikki",
+   "price": 9.99,
+   "saltMenuItemId": 14174,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Desi Ghee Bhuna Meat",
+   "price": 24.99,
+   "saltMenuItemId": 14216,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Desi Green Salad",
+   "price": 7.99,
+   "saltMenuItemId": 14238,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Dilli Wala Butter Chicken",
+   "price": 19.99,
+   "saltMenuItemId": 13987,
+   "needsSpice": true,
+   "aliases": [
+    "Butter Chicken"
+   ],
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   },
+   "hindi": "दिल्ली वाला बटर चिकन"
+  },
+  {
+   "canonical": "Fried Rice",
+   "price": 13.99,
+   "saltMenuItemId": 14183,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Garlic Naan",
+   "price": 4.99,
+   "saltMenuItemId": 13998,
+   "needsSpice": false,
+   "aliases": [
+    "Garlic Nan"
+   ],
+   "hindi": "गार्लिक नान"
+  },
+  {
+   "canonical": "Garlic Rumali Naan",
+   "price": 5.49,
+   "saltMenuItemId": 14221,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Goat Biryani",
+   "price": 21.99,
+   "saltMenuItemId": 14232,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Handcrafted Noodle Spring Rolls",
+   "price": 15.99,
+   "saltMenuItemId": 14168,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Honey Chilli Potatoes",
+   "price": 9.99,
+   "saltMenuItemId": 14171,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Jalapeño Malai Paneer Tikka",
+   "price": 16.99,
+   "saltMenuItemId": 14188,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Jeera Rice",
+   "price": 9.99,
+   "saltMenuItemId": 14229,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Laccha Parantha",
+   "price": 5.49,
+   "saltMenuItemId": 14224,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Lehsuni Dal Tadka",
+   "price": 14.99,
+   "saltMenuItemId": 13995,
+   "needsSpice": true,
+   "aliases": [
+    "Dal Tadka"
+   ],
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   },
+   "hindi": "लहसुनी दाल तड़का"
+  },
+  {
+   "canonical": "Masala Chai",
+   "price": 5.99,
+   "saltMenuItemId": 14005,
+   "needsSpice": false,
+   "aliases": [
+    "Masala Tea",
+    "Chai"
+   ],
+   "hindi": "मसाला चाय"
+  },
+  {
+   "canonical": "Masala Jeera Rice",
+   "price": 11.99,
+   "saltMenuItemId": 14230,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Masala Papad",
+   "price": 7.99,
+   "saltMenuItemId": 14167,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Mint Chutney Bowl",
+   "price": 0.99,
+   "saltMenuItemId": 14235,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Moong Dal Halwa – Grandma's Recipe",
+   "price": 8.99,
+   "saltMenuItemId": 14239,
+   "needsSpice": false,
+   "aliases": [
+    "Moong Dal Halwa"
+   ]
+  },
+  {
+   "canonical": "Motichoor Rabri Parfait",
+   "price": 10.99,
+   "saltMenuItemId": 14241,
+   "needsSpice": false,
+   "aliases": [
+    "Motichoor Parfait",
+    "Rabri Parfait"
+   ]
+  },
+  {
+   "canonical": "Mutton Rogan Josh",
+   "price": 24.99,
+   "saltMenuItemId": 14215,
+   "needsSpice": true,
+   "aliases": [
+    "Rogan Josh"
+   ],
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   },
+   "hindi": "मटन रोगन जोश"
+  },
+  {
+   "canonical": "Mutton Seekh Kebab",
+   "price": 22.99,
+   "saltMenuItemId": 14194,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Nali Gosht",
+   "price": 22.99,
+   "saltMenuItemId": 14218,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Onion Lemon Salad",
+   "price": 4.49,
+   "saltMenuItemId": 14237,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Original Tandoori Chicken",
+   "price": 18.99,
+   "saltMenuItemId": 14195,
+   "needsSpice": false,
+   "hindi": "ओरिजिनल तंदूरी चिकन"
+  },
+  {
+   "canonical": "Paneer Butter Masala",
+   "price": 16.99,
+   "saltMenuItemId": 13994,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   },
+   "hindi": "पनीर बटर मसाला"
+  },
+  {
+   "canonical": "Paneer Methi Malai",
+   "price": 16.99,
+   "saltMenuItemId": 14203,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Paneer Tikka Masala",
+   "price": 17.99,
+   "saltMenuItemId": 14204,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   },
+   "hindi": "पनीर टिक्का मसाला"
+  },
+  {
+   "canonical": "Pataka Peanuts",
+   "price": 7.99,
+   "saltMenuItemId": 14166,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Peshawari Paneer Tikka",
+   "price": 16.99,
+   "saltMenuItemId": 14189,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Philadelphia Cheese Kebab",
+   "price": 16.99,
+   "saltMenuItemId": 14192,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Pista Rasmalai",
+   "price": 9.99,
+   "saltMenuItemId": 14240,
+   "needsSpice": false,
+   "aliases": [
+    "Rasmalai"
+   ],
+   "hindi": "पिस्ता रसमलाई"
+  },
+  {
+   "canonical": "Plain Naan",
+   "price": 4.99,
+   "saltMenuItemId": 14000,
+   "needsSpice": false,
+   "aliases": [
+    "Plain Nan"
+   ]
+  },
+  {
+   "canonical": "Plain Papad",
+   "price": 7.99,
+   "saltMenuItemId": 14234,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Plain Steamed Rice",
+   "price": 7.99,
+   "saltMenuItemId": 14227,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Raita",
+   "price": 5.49,
+   "saltMenuItemId": 14236,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Rara Chicken",
+   "price": 19.99,
+   "saltMenuItemId": 14211,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Roomali Roti",
+   "price": 3.99,
+   "saltMenuItemId": 14222,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Roti",
+   "price": 3.49,
+   "saltMenuItemId": 14219,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Rumali Naan",
+   "price": 4.99,
+   "saltMenuItemId": 14223,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Shaadi Wali Hakka Chowmein",
+   "price": 18.99,
+   "saltMenuItemId": 14179,
+   "needsSpice": false,
+   "aliases": [
+    "Hakka Noodles",
+    "Hakka Chowmein"
+   ]
+  },
+  {
+   "canonical": "Shahi Tukda",
+   "price": 9.99,
+   "saltMenuItemId": 14244,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Sham Savera Kofta",
+   "price": 17.99,
+   "saltMenuItemId": 14207,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Slow-Cooked Chicken Curry",
+   "price": 19.99,
+   "saltMenuItemId": 14213,
+   "needsSpice": true,
+   "aliases": [
+    "Chicken Curry"
+   ],
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Slow-Roasted Oven Wings",
+   "price": 18.99,
+   "saltMenuItemId": 14197,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Tandoori Chicken Tikka",
+   "price": 18.99,
+   "saltMenuItemId": 14196,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Tandoori Pomfret",
+   "price": 25.49,
+   "saltMenuItemId": 14202,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Tandoori Stuffed Mushroom",
+   "price": 16.99,
+   "saltMenuItemId": 14186,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Tawa Malai Chaap",
+   "price": 16.99,
+   "saltMenuItemId": 14205,
+   "needsSpice": true,
+   "spiceModifierGroupId": 1793,
+   "spiceModifierOptions": {
+    "Mild": 15552,
+    "Medium": 15553,
+    "Spicy": 15554
+   }
+  },
+  {
+   "canonical": "Toofani Chaap",
+   "price": 16.99,
+   "saltMenuItemId": 14190,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Tutti Frooty Mango Lassi",
+   "price": 6.99,
+   "saltMenuItemId": 14004,
+   "needsSpice": false,
+   "aliases": [
+    "Mango Lassi",
+    "Lassi"
+   ],
+   "hindi": "टूटी फ्रूटी मैंगो लस्सी"
+  },
+  {
+   "canonical": "Veg Manchurian",
+   "price": 14.99,
+   "saltMenuItemId": 14184,
+   "needsSpice": false
+  },
+  {
+   "canonical": "Vegetable Biryani",
+   "price": 18.99,
+   "saltMenuItemId": 14233,
+   "needsSpice": false,
+   "hindi": "वेजिटेबल बिरयानी"
+  },
+  {
+   "canonical": "Vegetable Momos",
+   "price": 14.99,
+   "saltMenuItemId": 14176,
+   "needsSpice": false,
+   "hindi": "वेजिटेबल मोमोज"
+  },
+  {
+   "canonical": "Walnut Brownie with Ice Cream",
+   "price": 13.99,
+   "saltMenuItemId": 14243,
+   "needsSpice": false,
+   "aliases": [
+    "Walnut Brownie"
+   ]
+  }
+ ]
 }
