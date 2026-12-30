@@ -84,7 +84,10 @@
       "canonical": "Butter Naan",
       "price": 5.49,
       "saltMenuItemId": 13999,
-      "needsSpice": false
+      "needsSpice": false,
+      "aliases": [
+        "Butter Nan"
+      ]
     },
     {
       "canonical": "Butter Roti",
@@ -110,7 +113,8 @@
       "saltMenuItemId": 14206,
       "needsSpice": true,
       "aliases": [
-        "Dal Makhani"
+        "Dal Makhani",
+        "Dal Makhni"
       ],
       "spiceModifierGroupId": 1793,
       "spiceModifierOptions": {
@@ -511,7 +515,10 @@
       "canonical": "Plain Naan",
       "price": 4.99,
       "saltMenuItemId": 14000,
-      "needsSpice": false
+      "needsSpice": false,
+      "aliases": [
+        "Plain Nan"
+      ]
     },
     {
       "canonical": "Plain Papad",

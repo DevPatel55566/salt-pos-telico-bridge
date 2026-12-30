@@ -110,6 +110,16 @@ const p13 = parsePostCall({ 'Requested Dish / Item': '1 Pani Puri, 1 Chicken Bir
 assert.strictEqual(p13.items.length, 2, 'Pani Puri alias and boneless biryani must both parse');
 assert.strictEqual(p13.items[0].name, 'Chulbule Dilliwale Gol Gappe (Pani Puri)', 'Pani Puri alias must resolve');
 assert.strictEqual(p13.items[1].name, 'Chicken Biryani - BONELESS', 'boneless biryani must parse');
+// Dec 29, 2026 8:17 PM Kumar delivery: Telico transcribed the dal as
+// "makhni" (not "makhani") and the whole order was refused because that
+// one dish did not match. Spelling variants must resolve.
+const p15 = parsePostCall({ 'Requested Dish / Item': '1 fried butter naan, 2 butter roti, 1 plain naan, 1 spicy charcoal-smoked dal makhni, 1 garlic naan', 'Pickup or Delivery': 'Delivery', 'Customer Phone': '+6478956313', 'Customer Name': 'Kumar', call_id: 'call_7e7c36f2ba5d49a1a05cd0ff9b7bd9d8', 'Call Successful': true });
+assert.strictEqual(p15.items.length, 5, 'Kumar delivery must parse all five dishes');
+assert.strictEqual(p15.unmatched.length, 0, 'Kumar delivery must have nothing unmatched');
+assert.strictEqual(p15.items[3].name, 'Charcoal-Smoked Dal Makhani', 'dal makhni spelling must resolve');
+assert.strictEqual(p15.items[3].spice, 'Spicy', 'spicy dal must parse');
+assert.strictEqual(p15.orderType, 'delivery', 'Kumar order must be delivery');
+assert.strictEqual(p15.customerName, 'Kumar', 'Kumar name must parse');
 // Single-word orders callers actually say must resolve to the only dish
 // they can mean. "Chicken Tikka" is deliberately NOT an alias: it would
 // also match "Chicken Tikka Masala", which is off the menu.
