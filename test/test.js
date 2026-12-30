@@ -1,7 +1,7 @@
 // Offline checks — no Salt key, no network. Run: node test/test.js
 const assert = require('assert');
 const map = require('../lib/menu-map.json');
-assert.strictEqual(map.items.length, 20, 'Monika menu must have 20 items');
+assert.strictEqual(map.items.length, 87, 'Monika menu must have 87 items (85 live + 2 drinks)');
 for (const i of map.items) {
   assert.ok(i.canonical && typeof i.price === 'number', i.canonical);
   assert.ok(Number.isInteger(i.saltMenuItemId), `${i.canonical}: id must be mapped from Salt (store 55)`);
@@ -10,9 +10,9 @@ for (const i of map.items) {
   }
 }
 const spice = map.items.filter(i => i.needsSpice);
-assert.strictEqual(spice.length, 6, 'exactly 6 curries need a spice level');
+assert.strictEqual(spice.length, 19, 'exactly 19 main-course items need a spice level');
 assert.strictEqual(map.storeId, 55, 'storeId must be 55');
-console.log('menu-map: 20 items, 6 spice curries, all ids mapped (store 55) — OK');
+console.log('menu-map: 87 items, 19 spice mains, all ids mapped (store 55) — OK');
 
 // telicoArgs must handle all Telico payload shapes, including the versioned
 // full-context schema {tool:{name, arguments}, call:{...}} from the API reference.
@@ -28,14 +28,14 @@ const { parsePostCall } = require('../lib/postcall');
 const structured = {
   call_id: 'call_abc123', 'Call Successful': true,
   'Customer Name': 'Dev Test', 'Customer Phone': '+14378305930',
-  'Requested Dish / Item': '2 Chicken Tikka Masala Medium, 1 Garlic Naan',
+  'Requested Dish / Item': '2 Dilli Wala Butter Chicken Medium, 1 Garlic Naan',
   'Special Requests / Notes': 'No onions', 'Pickup or Delivery': 'Pickup',
 };
 const p1 = parsePostCall(structured);
 assert.strictEqual(p1.customerPhone, '+14378305930', 'phone must be read from structured fields');
 assert.strictEqual(p1.orderType, 'takeaway', 'Pickup must map to takeaway');
 assert.strictEqual(p1.items.length, 2, 'two dishes must parse');
-assert.strictEqual(p1.items[0].name, 'Chicken Tikka Masala', 'first dish must be Chicken Tikka Masala');
+assert.strictEqual(p1.items[0].name, 'Dilli Wala Butter Chicken', 'first dish must be Dilli Wala Butter Chicken');
 assert.strictEqual(p1.items[0].quantity, 2, 'first dish quantity must be 2');
 assert.strictEqual(p1.items[0].spice, 'Medium', 'first dish spice must be Medium');
 assert.strictEqual(p1.items[1].name, 'Garlic Naan', 'second dish must be Garlic Naan');
@@ -59,13 +59,13 @@ assert.strictEqual(p5.items[0].name, 'Garlic Naan', 'summary-only dish must be G
 const p6 = parsePostCall({
   call_id: 'call_ed01f1415d95e8f2dd95f8bd703', 'Call Successful': true,
   'Customer Phone': '+16474770201',
-  'Requested Dish / Item': 'One Chicken Tikka Masala, Mild',
+  'Requested Dish / Item': 'One Dilli Wala Butter Chicken, Mild',
   'Pickup or Delivery': 'Pickup',
   call: { from_number: '+4378305930', to_number: '+16474770201' },
 });
 assert.strictEqual(p6.customerPhone, '+14378305930', 'from_number must beat a wrong extracted Customer Phone');
 assert.strictEqual(p6.items.length, 1, 'transferred-call order must still parse one dish');
-assert.strictEqual(p6.items[0].name, 'Chicken Tikka Masala', 'transferred-call dish must be Chicken Tikka Masala');
+assert.strictEqual(p6.items[0].name, 'Dilli Wala Butter Chicken', 'transferred-call dish must be Dilli Wala Butter Chicken');
 assert.strictEqual(p6.items[0].spice, 'Mild', 'transferred-call spice must be Mild');
 // Dec 29, 2026 live call: the webhook payload's generic "id" was the
 // assistant id 326, not the call id — it must not become the externalId,
@@ -96,4 +96,19 @@ const p10 = parsePostCall({
 assert.strictEqual(p10.customerName, 'Leo Patel', 'camelCase callerName must be read as the customer name');
 assert.strictEqual(p10.customerPhone, '+14378305930', 'camelCase customerPhone must be read');
 console.log('postcall parser: structured fields, summary text, aliases, spice, unsuccessful + non-order calls — OK');
+// Dec 29, 2026 mirror: dishes not on the live DBG Brampton menu must not
+// parse, so no order is ever placed for them. Chicken Tikka Masala is the
+// old test dish and is unavailable in Salt now.
+const p11 = parsePostCall({ 'Requested Dish / Item': '1 Chicken Tikka Masala Medium', 'Pickup or Delivery': 'Pickup', 'Customer Phone': '+14378305930' });
+assert.strictEqual(p11.items.length, 0, 'off-menu dish must parse zero items');
+assert.strictEqual(p11.unmatched.length, 1, 'off-menu dish must land in unmatched');
+// "Chicken Biryani" alone is ambiguous (BONELESS vs BONE IN) and must not
+// match either — Monika asks which one.
+const p12 = parsePostCall({ 'Requested Dish / Item': '1 Chicken Biryani', 'Pickup or Delivery': 'Pickup', 'Customer Phone': '+14378305930' });
+assert.strictEqual(p12.items.length, 0, 'bare Chicken Biryani must parse zero items');
+const p13 = parsePostCall({ 'Requested Dish / Item': '1 Pani Puri, 1 Chicken Biryani - BONELESS', 'Pickup or Delivery': 'Pickup', 'Customer Phone': '+14378305930' });
+assert.strictEqual(p13.items.length, 2, 'Pani Puri alias and boneless biryani must both parse');
+assert.strictEqual(p13.items[0].name, 'Chulbule Dilliwale Gol Gappe (Pani Puri)', 'Pani Puri alias must resolve');
+assert.strictEqual(p13.items[1].name, 'Chicken Biryani - BONELESS', 'boneless biryani must parse');
+console.log('mirror guards: off-menu dish unmatched, bare biryani ambiguous, aliases resolve — OK');
 console.log('ALL OFFLINE CHECKS PASSED');
