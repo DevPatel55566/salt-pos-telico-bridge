@@ -253,7 +253,10 @@
       "canonical": "Death by Chocolate Cake",
       "price": 9.99,
       "saltMenuItemId": 14242,
-      "needsSpice": false
+      "needsSpice": false,
+      "aliases": [
+        "Chocolate Cake"
+      ]
     },
     {
       "canonical": "Desi Ghee Aloo Tikki",
@@ -398,13 +401,20 @@
       "canonical": "Moong Dal Halwa – Grandma's Recipe",
       "price": 8.99,
       "saltMenuItemId": 14239,
-      "needsSpice": false
+      "needsSpice": false,
+      "aliases": [
+        "Moong Dal Halwa"
+      ]
     },
     {
       "canonical": "Motichoor Rabri Parfait",
       "price": 10.99,
       "saltMenuItemId": 14241,
-      "needsSpice": false
+      "needsSpice": false,
+      "aliases": [
+        "Motichoor Parfait",
+        "Rabri Parfait"
+      ]
     },
     {
       "canonical": "Mutton Rogan Josh",
@@ -509,7 +519,10 @@
       "canonical": "Pista Rasmalai",
       "price": 9.99,
       "saltMenuItemId": 14240,
-      "needsSpice": false
+      "needsSpice": false,
+      "aliases": [
+        "Rasmalai"
+      ]
     },
     {
       "canonical": "Plain Naan",
@@ -685,7 +698,10 @@
       "canonical": "Walnut Brownie with Ice Cream",
       "price": 13.99,
       "saltMenuItemId": 14243,
-      "needsSpice": false
+      "needsSpice": false,
+      "aliases": [
+        "Walnut Brownie"
+      ]
     }
   ]
 }

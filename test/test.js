@@ -120,6 +120,24 @@ assert.strictEqual(p15.items[3].name, 'Charcoal-Smoked Dal Makhani', 'dal makhni
 assert.strictEqual(p15.items[3].spice, 'Spicy', 'spicy dal must parse');
 assert.strictEqual(p15.orderType, 'delivery', 'Kumar order must be delivery');
 assert.strictEqual(p15.customerName, 'Kumar', 'Kumar name must parse');
+// Fuzzy matching (Dec 29, 2026): a 1–2 letter slip in transcription must
+// still match, or one bad dish refuses the whole order. Short dish names
+// callers actually say must resolve too. Ambiguous short phrases must
+// still NOT match, or the wrong dish gets ordered.
+const p16 = parsePostCall({ 'Requested Dish / Item': '1 Buter Naan, 1 Chilli Chiken, 1 Moong Dal Halwa, 1 Chocolate Cake, 1 Rasmalai', 'Pickup or Delivery': 'Pickup', 'Customer Phone': '+14378305930' });
+assert.strictEqual(p16.items.length, 5, 'typos and short forms must all parse');
+assert.strictEqual(p16.unmatched.length, 0, 'typos and short forms must have nothing unmatched');
+assert.strictEqual(p16.items[0].name, 'Butter Naan', 'Buter Naan typo must resolve');
+assert.strictEqual(p16.items[1].name, 'Chilli Chicken', 'Chilli Chiken typo must resolve');
+assert.strictEqual(p16.items[2].name, 'Moong Dal Halwa – Grandma\'s Recipe', 'Moong Dal Halwa short form must resolve');
+assert.strictEqual(p16.items[3].name, 'Death by Chocolate Cake', 'Chocolate Cake short form must resolve');
+assert.strictEqual(p16.items[4].name, 'Pista Rasmalai', 'Rasmalai short form must resolve');
+const p17 = parsePostCall({ 'Requested Dish / Item': '1 Jalapeno Malai Paneer Tikka', 'Pickup or Delivery': 'Pickup', 'Customer Phone': '+14378305930' });
+assert.strictEqual(p17.items.length, 1, 'accent-free Jalapeno must parse');
+assert.strictEqual(p17.items[0].name, 'Jalapeño Malai Paneer Tikka', 'Jalapeno must resolve to Jalapeño dish');
+const p18 = parsePostCall({ 'Requested Dish / Item': '1 Chicken Tikka Masala, 1 Paneer Tikka, 1 Chicken Biryani', 'Pickup or Delivery': 'Pickup', 'Customer Phone': '+14378305930' });
+assert.strictEqual(p18.items.length, 0, 'off-menu and ambiguous dishes must still parse zero items');
+assert.strictEqual(p18.unmatched.length, 3, 'off-menu and ambiguous dishes must all land in unmatched');
 // Single-word orders callers actually say must resolve to the only dish
 // they can mean. "Chicken Tikka" is deliberately NOT an alias: it would
 // also match "Chicken Tikka Masala", which is off the menu.
