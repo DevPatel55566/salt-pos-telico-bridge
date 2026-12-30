@@ -110,5 +110,13 @@ const p13 = parsePostCall({ 'Requested Dish / Item': '1 Pani Puri, 1 Chicken Bir
 assert.strictEqual(p13.items.length, 2, 'Pani Puri alias and boneless biryani must both parse');
 assert.strictEqual(p13.items[0].name, 'Chulbule Dilliwale Gol Gappe (Pani Puri)', 'Pani Puri alias must resolve');
 assert.strictEqual(p13.items[1].name, 'Chicken Biryani - BONELESS', 'boneless biryani must parse');
+// Single-word orders callers actually say must resolve to the only dish
+// they can mean. "Chicken Tikka" is deliberately NOT an alias: it would
+// also match "Chicken Tikka Masala", which is off the menu.
+const p14 = parsePostCall({ 'Requested Dish / Item': '1 Lassi, 1 Chai, 1 Kulcha', 'Pickup or Delivery': 'Pickup', 'Customer Phone': '+14378305930' });
+assert.strictEqual(p14.items.length, 3, 'Lassi, Chai and Kulcha must all parse');
+assert.strictEqual(p14.items[0].name, 'Tutti Frooty Mango Lassi', 'Lassi must resolve to Mango Lassi');
+assert.strictEqual(p14.items[1].name, 'Masala Chai', 'Chai must resolve to Masala Chai');
+assert.strictEqual(p14.items[2].name, 'Chicken Keema Kulcha', 'Kulcha must resolve to Chicken Keema Kulcha');
 console.log('mirror guards: off-menu dish unmatched, bare biryani ambiguous, aliases resolve — OK');
 console.log('ALL OFFLINE CHECKS PASSED');

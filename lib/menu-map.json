@@ -159,7 +159,10 @@
       "canonical": "Chicken Keema Kulcha",
       "price": 9.99,
       "saltMenuItemId": 14225,
-      "needsSpice": false
+      "needsSpice": false,
+      "aliases": [
+        "Kulcha"
+      ]
     },
     {
       "canonical": "Chicken Momos",
@@ -365,7 +368,8 @@
       "saltMenuItemId": 14005,
       "needsSpice": false,
       "aliases": [
-        "Masala Tea"
+        "Masala Tea",
+        "Chai"
       ]
     },
     {
@@ -648,7 +652,8 @@
       "saltMenuItemId": 14004,
       "needsSpice": false,
       "aliases": [
-        "Mango Lassi"
+        "Mango Lassi",
+        "Lassi"
       ]
     },
     {
