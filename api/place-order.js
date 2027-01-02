@@ -34,16 +34,19 @@ module.exports = async (req, res) => {
     const saltItems = [];
     const unmapped = [];
     const missingSpice = [];
+    let subtotal = 0;
     for (const it of itemsIn) {
       const found = findItem(it.name || it.canonical || it.item);
       if (!found || !found.saltMenuItemId) { unmapped.push(it.name || it.canonical || it.item); continue; }
       if (found.needsSpice && !it.spice) missingSpice.push(found.canonical);
+      const qty = Math.max(1, Math.min(99, Number(it.quantity) || 1));
+      subtotal += (Number(found.price) || 0) * qty;
       const modifiers = [];
       if (it.spice && found.spiceModifierOptions) {
         const opt = found.spiceModifierOptions[it.spice] || found.spiceModifierOptions[String(it.spice).toLowerCase()];
         if (opt) modifiers.push({ optionId: opt, quantity: 1 });
       }
-      saltItems.push({ menuItemId: found.saltMenuItemId, quantity: Math.max(1, Math.min(99, Number(it.quantity) || 1)), ...(it.notes ? { notes: String(it.notes) } : {}), ...(modifiers.length ? { modifiers } : {}) });
+      saltItems.push({ menuItemId: found.saltMenuItemId, quantity: qty, ...(it.notes ? { notes: String(it.notes) } : {}), ...(modifiers.length ? { modifiers } : {}) });
     }
     if (unmapped.length) return fail(res, `These items are not mapped to Salt POS yet: ${unmapped.join(', ')}. Please ask the restaurant to map them, or transfer to staff.`, { unmapped });
     if (missingSpice.length) return fail(res, `Spice level (Mild, Medium, or Spicy) is still missing for: ${missingSpice.join(', ')}.`, { missingSpice });
@@ -65,11 +68,17 @@ module.exports = async (req, res) => {
     };
     const result = await salt('/orders', { method: 'POST', body: payload, idempotencyKey: externalId });
     const o = result.order || {};
+    // Salt's Partner API returns only {accepted, order:{id}} — no totals,
+    // no status, no ready time. Compute the receipt from the menu prices
+    // (store tax is 10%, proven on live orders) so Telico never sees
+    // "unavailable" totals again.
+    subtotal = Math.round(subtotal * 100) / 100;
+    const tax = Math.round(subtotal * 0.10 * 100) / 100;
+    const total = Math.round((subtotal + tax) * 100) / 100;
     return ok(res, {
-      success: true, order_id: o.id, external_id: o.externalId, status: o.status,
-      total: o.total, subtotal: o.subtotal, tax: o.tax, currency: o.currency,
-      estimated_ready_at: o.estimatedReadyAt,
-      message: `Order placed. Salt order ${o.id}, status ${o.status}, total ${o.total} ${o.currency || ''}.`,
+      success: true, order_id: o.id, external_id: externalId, status: 'ACCEPTED',
+      total, subtotal, tax, currency: 'CAD',
+      message: `Order placed. Salt order ${o.id}, status ACCEPTED, total $${total.toFixed(2)} CAD (subtotal $${subtotal.toFixed(2)}, tax $${tax.toFixed(2)}).`,
     });
   } catch (e) {
     return fail(res, `Salt POS could not place the order: ${e.message}`, { salt_status: e.status || null });
